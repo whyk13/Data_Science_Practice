@@ -11,7 +11,7 @@
 
 ## 数据
 
-默认 WDBC，复用第 11 讲随仓库提供的 `../11. Over-fitting/data/wdbc.csv`。备选 Golub 白血病表达谱 `../3. High-dimension/data/leukemia.csv`（72 × 7129）。学生也可以用自己找的数据。
+默认使用第 11 讲随仓库提供的 [WDBC](../../lesson10/11.%20Over-fitting/data/wdbc.csv)。备选 [Golub 白血病表达谱](../../lesson5/6.%20multiple-test/data/leukemia.csv)（72 × 7129）。学生也可以用自己找的数据。
 
 ## 运行
 
@@ -26,3 +26,7 @@ python scripts/run_experiments.py
 指定 `E1`、`E2` 或 `E3` 可单独运行。默认输出在仓库根目录 `.tmp/lesson12/default/`，运行无需联网。
 
 课件由 `scripts/build_slides.py` 生成（另需 python-pptx 和 matplotlib），图片中间文件写到 `.tmp/lesson12/slide-figures/`。
+
+## 实验提交与复现
+
+完成的[学生工作单](student-worksheet.md)、[Word 报告](res/11尤凯.docx)和 [E1–E3 原始结果](res/data/) 随本讲保存。运行实验后，在本讲目录执行 `python scripts/build_report.py`，即可归档结果并重建 Word 报告及 PNG、矢量 PDF 图。该步骤需另装 Matplotlib 和 python-docx。本次运行版本见报告末尾。

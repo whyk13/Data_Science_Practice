@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import platform
 from pathlib import Path
 
 import numpy as np
@@ -14,8 +15,8 @@ from sklearn.preprocessing import StandardScaler
 
 
 COURSE = Path(__file__).resolve().parents[1]
-ROOT = COURSE.parents[2]
-WDBC = COURSE.parent / '11. Over-fitting' / 'data' / 'wdbc.csv'
+ROOT = COURSE.parents[1]
+WDBC = ROOT / 'lesson10' / '11. Over-fitting' / 'data' / 'wdbc.csv'
 SEED = 42
 THRESHOLD = 0.5
 RATIOS = {'L1': 1.0, 'L2': 0.0, 'Elastic Net': 0.5}
@@ -192,6 +193,7 @@ def main():
             print(f'Running {name}...', flush=True)
             run()
     (out / 'run-settings.json').write_text(json.dumps(dict(seed=SEED, c_grid=c_grid,
+                                                           python=platform.python_version(),
                                                            sklearn=sklearn.__version__, numpy=np.__version__),
                                                       indent=2) + '\n', encoding='utf-8')
     print(out)
